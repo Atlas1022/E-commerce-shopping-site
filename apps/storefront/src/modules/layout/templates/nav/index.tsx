@@ -1,3 +1,4 @@
+
 import { Suspense } from "react"
 
 import { listLocales } from "@lib/data/locales"
@@ -17,40 +18,53 @@ export default async function Nav() {
   ])
 
   return (
-    <div className="sticky top-0 inset-x-0 z-50 group">
-      <header className="relative h-16 mx-auto border-b duration-200 bg-white border-ui-border-base">
-        <nav className="content-container txt-xsmall-plus text-ui-fg-subtle flex items-center justify-between w-full h-full text-small-regular">
-          <div className="flex-1 basis-0 h-full flex items-center">
-            <div className="h-full">
-              <SideMenu regions={regions} locales={locales} currentLocale={currentLocale} />
-            </div>
-          </div>
+    <div className="sticky top-0 inset-x-0 z-50">
+      <header className="relative h-20 border-b border-[#e9e3d9] bg-[#faf9f6]">
+        <nav className="content-container flex h-full w-full items-center justify-between">
 
-          <div className="flex items-center h-full">
+          {/* Left navigation */}
+          <div className="flex h-full flex-1 basis-0 items-center gap-8">
+            <SideMenu
+              regions={regions}
+              locales={locales}
+              currentLocale={currentLocale}
+            />
+
             <LocalizedClientLink
-              href="/"
-              className="txt-compact-xlarge-plus hover:text-ui-fg-base uppercase"
-              data-testid="nav-store-link"
+              href="/store"
+              className="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-[#34312d] transition-colors hover:text-[#a47c50] small:block"
             >
-              Medusa Store
+              Shop
             </LocalizedClientLink>
           </div>
 
-          <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
+          {/* Centered store name */}
+          <div className="flex h-full items-center justify-center">
+            <LocalizedClientLink
+              href="/"
+              className="whitespace-nowrap text-[17px] font-semibold uppercase tracking-[0.16em] text-[#292722] transition-colors hover:text-[#a47c50] small:text-[20px]"
+              data-testid="nav-store-link"
+            >
+              Abdo Supermarket
+            </LocalizedClientLink>
+          </div>
+
+          {/* Right navigation */}
+          <div className="flex h-full flex-1 basis-0 items-center justify-end gap-4 text-[#34312d] small:gap-7">
             <Search />
-            <div className="hidden small:flex items-center gap-x-6 h-full">
-              <LocalizedClientLink
-                className="hover:text-ui-fg-base"
-                href="/account"
-                data-testid="nav-account-link"
-              >
-                Account
-              </LocalizedClientLink>
-            </div>
+
+            <LocalizedClientLink
+              className="hidden text-[11px] font-medium uppercase tracking-[0.16em] transition-colors hover:text-[#a47c50] small:block"
+              href="/account"
+              data-testid="nav-account-link"
+            >
+              Account
+            </LocalizedClientLink>
+
             <Suspense
               fallback={
                 <LocalizedClientLink
-                  className="hover:text-ui-fg-base flex gap-2"
+                  className="text-[11px] font-medium uppercase tracking-[0.12em] hover:text-[#a47c50]"
                   href="/cart"
                   data-testid="nav-cart-link"
                 >
@@ -61,6 +75,7 @@ export default async function Nav() {
               <CartButton />
             </Suspense>
           </div>
+
         </nav>
       </header>
     </div>
